@@ -1,0 +1,16 @@
+[
+  {
+    "id": "ostirusmpc",
+    "version": "1.0.0",
+    "device": "MPC Live III (Gen2)",
+    "date": "2026-11-15",
+    "note": "User-confirmed operation and Q-Link assignments; OS version not recorded in this entry."
+  },
+  {
+    "id": "ostirusmpc",
+    "version": "1.0.0",
+    "device": "MPC XL (Gen2)",
+    "date": "2026-11-15",
+    "note": "User-confirmed operation and Q-Link assignments; OS version not recorded in this entry."
+  }
+]
