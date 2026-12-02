@@ -39,8 +39,7 @@ directory, preserving your own `roms/firmware.bin` and `OsTirusData` directory.
 The public package contains an empty `roms` directory; do not erase your firmware
 when replacing the folder. Restart MPC completely after updating.
 
-The public version is 1.0. Previous 1.1.x labels were development build numbers.
-The plugin identity and parameter order are retained.
+Version 1.1 retains the instrument ID and all existing sound parameter assignments.
 
 ## Data and removable media
 
