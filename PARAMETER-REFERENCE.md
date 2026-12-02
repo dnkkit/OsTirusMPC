@@ -354,6 +354,7 @@ OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested wo
 | 3206 | COMMON (ARP) | Arp Swing | SWING |
 | 3210 | COMMON (ARP) | Arp Hold Enable | HOLD |
 
+
 | ID | Page | Plugin parameter | Panel caption |
 |---:|---|---|---|
 | 4101 | FX 1 | Direct Sound | DIRECT SOUND |
