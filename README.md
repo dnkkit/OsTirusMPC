@@ -1,65 +1,25 @@
-# OsTirusMPC 1.0
+# OsTirusMPC 1.1
 
-Virus TI Snow firmware emulation for MPC standalone, by **Pryonix**.
-Based on OsTIrus / Gearmulator by The Usual Suspects and DSP56300.
+Virus TI Snow hardware emulation for Gen 2 MPC standalone, by **Pryonix**. Based on OsTIrus / Gearmulator by The Usual Suspects and DSP56300. Supply your own compatible Virus TI Snow firmware.
 
 ## Download and install
 
-Download the ARM64 package from [Releases](https://github.com/dnkkit/OsTirusMPC/releases).
-Copy the plugin folder into `VST2 Plugins` at the root of your chosen MPC drive.
-Enable Enhancements and External Plugin Support, then restart MPC completely.
-See [INSTALL.md](INSTALL.md) for the exact folder layout and update procedure.
+For manual installation, download **OsTirusMPC-1.1.0-mpc-sdk.zip**. Copy the enclosed plugin folder into `VST2 Plugins` on your MPC drive. Place your firmware in `roms/firmware.bin`. On MPC OS 3.10.1 or later, enable Enhancements and External Plugin Support, then restart MPC. When updating, keep your firmware and your `OsTirusData` patch library. [Downloads](https://github.com/dnkkit/OsTirusMPC/releases)
 
-**Firmware is not included.** Add your own compatible firmware as
-`roms/firmware.bin` inside the plugin folder. No installer script or MPC system
-modification is needed. MPC OS 3.10.1 or later; ARM64 only.
+## Changes in 1.1
 
-## Features
+- On MAIN, PANIC sends All Notes Off. REBOOT restarts the emulated Snow and restores the current patch. Tap to highlight either button, then double-tap or press the data dial to activate it.
+- On FX 1, DIRECT SOUND monitors the incoming stereo signal from OsTirusMPC Audio Send. Switch it off to hear the synth again.
+- Adjust processing headroom with Block Size in MPC audio preferences. The instrument renders each block supplied by MPC.
 
-- Eight touch pages: MAIN, OSC, FILTER, LFO, MATRIX, FX 1, FX 2 and COMMON.
-- Arpeggiator on COMMON; three assignable SOFT KNOBS.
-- Four USER banks, A-D, with 128 slots each.
-- The MPC preset menu lists the 128 programs of the selected bank.
-- Direct `.syx` and `.mid` Single-patch import/export, with removable-media folders.
-- Stereo output meters after MASTER VOL and selectable 256/384/512-sample buffer.
-- Standard and eight-knob Q-Link maps, verified on MPC Live III and MPC XL.
+## Patch editing and audio input
 
-## Guides
+The eight touch pages include Q-Link assignments, four USER banks of 128 slots, and direct Single-patch import and export in `.syx` and `.mid` formats. The optional Audio Send companion routes audio from a track or an individual pad to the virtual audio input. [Audio Send 1.0.1 downloads](https://github.com/dnkkit/OsTirusMPC/releases/tag/v1.0.0)
 
-- [User guide](USER-GUIDE.md)
-- [Q-Link reference](Q-LINKS.md)
-- [Parameter reference](PARAMETER-REFERENCE.md)
-- [Release notes](RELEASE-NOTES.md)
-- [Build instructions](BUILD.md)
+## Source and documentation
 
-## Complete source
+Download **OsTirusMPC-1.1-Source.zip** from the release. It includes the matching wrapper, engine, dependencies, editable touch interface, user guides and test sources. Extract it and follow its `BUILD.md` to compile. [OsTirusMPC releases](https://github.com/dnkkit/OsTirusMPC/releases)
 
-The complete, editable source is included in
-[OsTirusMPC-1.0-Source.zip](OsTirusMPC-1.0-Source.zip), also available as a release
-asset. It contains the wrapper C++, the engine source snapshot and dependencies,
-licences, editable skins and regression-test sources. Extract it and follow its
-`BUILD.md`, or use `sh build.sh` from this repository. No firmware is required
-to compile; runtime sound tests require your compatible firmware.
+## Credits
 
-The source is packaged as an archive for this initial browser-uploaded release.
-It contains no proprietary firmware, user patches, VM image or private test audio.
-
-## Verification
-
-Kit confirmed operation, visible version 1.0 and Q-Link assignments on MPC Live III
-and MPC XL. Final release checks: 18 standard and 392 extended ARM64 cases pass,
-plus wrapper/FIFO/engine input tests. Both hardware Q-Link variants are synchronized.
-The ARM64 test environment verifies functionality, not hardware CPU performance.
-Maximum polyphony and bit-perfect equivalence are not claimed.
-
-Public display version: **1.0**. Catalogue/release tag notation: **1.0.0**.
-Earlier 1.1.x labels were private working builds.
-
-## Licence and credits
-
-GPL-3.0-only; see [LICENSE](LICENSE), [NOTICE](NOTICE), and the component licences
-inside the complete source archive. Third-party components retain their own licences.
-
-OsTIrus / Gearmulator and DSP56300: https://theusualsuspects.io/
-
-Independent community project. Not an official Access Music or Akai product.
+OsTirusMPC is an independent community project. The instrument is licensed under GPL-3.0-only. Third-party components retain their respective licences. [Licence](LICENSE) · [Credits](NOTICE) · [The Usual Suspects](https://theusualsuspects.io/)
