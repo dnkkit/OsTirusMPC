@@ -1,22 +1,13 @@
-# OsTirusMPC 1.0
+# OsTirusMPC 1.1
 
-First public release. Earlier 1.1.x packages were private working builds.
+For Gen 2 MPC standalone running MPC OS 3.10.1 or later. Supply your own compatible Virus TI Snow firmware.
 
-This release retains the hardware-tested 1.1.7 sound engine, parameter order,
-UID, touch interface and final user-defined Q-Link assignments. Both the standard
-and eight-knob Q-Link files contain the same approved parameter map.
+- **MAIN:** PANIC sends All Notes Off. REBOOT restarts the emulated Snow and restores your current patch. Tap once to highlight either button, then double-tap or press the data dial to activate it.
+- **FX 1:** DIRECT SOUND lets you monitor the incoming stereo signal from OsTirusMPC Audio Send. Switch it off to hear the synth again.
+- **Block Size:** Adjust processing headroom in the MPC audio preferences. The instrument renders the blocks supplied by MPC.
 
-Kit confirmed working Q-Link assignments on MPC Live III and MPC XL. The XL test
-first exposed a stale eight-knob override; that file was corrected and the XL
-test then passed. Import/export interoperability with the Mac VST was previously
-confirmed in both directions. These are user-reported hardware results.
+**Manual installation:** Download `OsTirusMPC-1.1.0-mpc-sdk.zip`. Copy the enclosed plugin folder into `VST2 Plugins`. When updating from 1.0, keep `roms/firmware.bin` and your `OsTirusData` patch library. Enable Enhancements and External Plugin Support, then restart MPC. The `mpc-aarch64.zip` package is for the OpenMPC Plugin Manager.
 
-The release build changes only the two wrapper version constants to 1.0, plus
-package metadata and documentation. MAIN now shows OsTirusMPC 1.0 in its lower
-right corner. The DSP engine binary is unchanged.
-The matching Pryonix credit appears in the lower left corner.
-The final release receives ARM64 functional regression and package validation;
-those checks are not hardware CPU or maximum-polyphony measurements.
+**Source:** `OsTirusMPC-1.1-Source.zip` contains the matching source, build instructions and licences. `SHA256SUMS` covers all three archives.
 
-No firmware, factory patch fixtures, user library or private test audio is shipped.
-`roms/` is intentionally empty. Use your own compatible firmware.
+**Optional companion:** [OsTirusMPC Audio Send 1.0.1](https://github.com/dnkkit/OsTirusMPC/releases/tag/v1.0.0) routes audio from a track or an individual pad to the instrument input.
