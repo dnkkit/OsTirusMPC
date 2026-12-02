@@ -1,6 +1,6 @@
 # Parameter reference
 
-OsTirusMPC 1.0. Existing parameter IDs are preserved from the hardware-tested working build. Names may depend on oscillator/effect mode.
+OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested working build. Names may depend on oscillator/effect mode.
 
 | ID | Page | Plugin parameter | Panel caption |
 |---:|---|---|---|
@@ -19,7 +19,6 @@ OsTirusMPC 1.0. Existing parameter IDs are preserved from the hardware-tested wo
 | 50 | MAIN | Soft Knob 1 | SOFT KNOB 1 |
 | 51 | MAIN | Soft Knob 2 | SOFT KNOB 2 |
 | 52 | MAIN | Soft Knob 3 | SOFT KNOB 3 |
-| 59 | MAIN | Buffer Size Picker | BUFFER SIZE |
 | 200 | MAIN | Category | CATEGORY |
 | 3338 | MAIN | Master Volume | MASTER VOL |
 | 20 | PROGRAM | Cutoff 2 | — |
@@ -354,3 +353,9 @@ OsTirusMPC 1.0. Existing parameter IDs are preserved from the hardware-tested wo
 | 3202 | COMMON (ARP) | Arp Note Length | NOTE LENGTH |
 | 3206 | COMMON (ARP) | Arp Swing | SWING |
 | 3210 | COMMON (ARP) | Arp Hold Enable | HOLD |
+
+| ID | Page | Plugin parameter | Panel caption |
+|---:|---|---|---|
+| 4101 | FX 1 | Direct Sound | DIRECT SOUND |
+| 4102 | MAIN | Panic | PANIC |
+| 4103 | MAIN | Reboot | REBOOT |
