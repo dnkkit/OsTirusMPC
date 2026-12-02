@@ -1,6 +1,6 @@
 # Q-Link reference
 
-OsTirusMPC 1.0. Screen Mode assignments, followed by Program Mode.
+OsTirusMPC 1.1. Screen Mode assignments, followed by Program Mode.
 
 Physical numbering (top to bottom, left to right by columns):
 
