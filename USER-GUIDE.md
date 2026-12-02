@@ -35,13 +35,17 @@ red indicates samples reaching or exceeding digital full scale. The red peak
 indication holds briefly. Lower MASTER VOL when the final output clips.
 These meters do not identify every possible distortion source inside a patch.
 
-## Buffer size
+## Monitoring and recovery
 
-The BUFFER SIZE field displays milliseconds. Its selection panel also identifies
-the sample counts: 256, 384 and 512. A larger setting gives the emulation more
-processing reserve at the cost of latency. This is plugin latency, not the
-complete MIDI/audio round-trip latency of the MPC setup. Available polyphony
-depends on the patch and the other work running on the MPC.
+Use the MPC audio Block Size to adjust processing headroom.
+
+On MAIN, tap PANIC or REBOOT to highlight it in orange. Double-tap it
+or press the data dial while it is highlighted to execute the action.
+PANIC sends All Notes Off. REBOOT recalls the current sound after a
+device restart.
+
+On FX 1, DIRECT SOUND monitors the stereo Audio Send signal in place of the
+synth output. Turn it off to hear the synth again.
 
 ## Editing pages
 
@@ -85,8 +89,7 @@ If the directory is absent, the panel reports that it was not found.
 Import replaces the current edit buffer. It does not automatically store a USER
 patch or change a factory bank. Use STORE if you want to retain it in a USER slot.
 Import supports a single compatible Virus TI/Snow Single dump, not a whole bank
-or a complete MPC project. Sound parameters transfer; plugin buffer configuration
-and MPC track configuration are separate.
+or a complete MPC project. Single dumps carry the sound parameters. MPC saves track settings in the project.
 
 Patch exchange with the Mac VST was confirmed in both directions. Use the plugin's
 IMPORT function on MPC: the MPC sequencer's native MIDI-file importer does not
