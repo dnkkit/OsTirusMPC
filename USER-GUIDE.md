@@ -1,96 +1,68 @@
-# User guide
+# OsTirusMPC 1.3 user guide
 
-## Selecting a sound
+## Select a sound
 
-On MAIN, use BANK, CATEGORY and PATCH NAME to open the standard selection panels.
-Select an entry to apply it; BACK returns without applying an unselected entry.
-The MPC's upper preset menu lists the 128 programs of the selected bank and
-refreshes when the bank changes. Q-Link assignments are listed in `Q-LINKS.md`.
+On MAIN, use BANK, CATEGORY and PATCH NAME to open the selection panels. Tap an entry to apply it or BACK to exit without a change. CATEGORY filters the plugin's patch list. The MPC's upper preset menu always lists the 128 programs of the current bank and refreshes when the bank changes.
 
-USER A, USER B, USER C and USER D provide 128 slots each, numbered 001-128.
-The category filter narrows the plugin's patch selection panel.
+USER A, USER B, USER C and USER D provide 128 slots each, numbered 001–128. See [Q-Link assignments](Q-LINKS.md) for direct hardware controls.
 
-## Saving a USER patch
+## Assign a Soft Knob
+
+The field under each of the three Soft Knobs on MAIN shows what that knob controls.
+
+1. Double-tap the field, or select it and press the data dial.
+2. Use PAGE 1 and PAGE 2 to browse the 128 entries. The current page is highlighted.
+3. Tap a row to apply a destination. To keep the current assignment, tap BACK in the upper-right corner of either page.
+4. Turn the knob to adjust the selected parameter. Save the patch or project to keep the assignment.
+
+## Save a USER patch
 
 1. Select a destination slot in USER PATCH NAME.
 2. Double-tap it and enter a name.
 3. Set CATEGORY 1 and CATEGORY 2.
-4. Press STORE when it appears, then follow the confirmation.
+4. Press STORE when it appears and follow the confirmation.
 
-Selecting a destination does not itself store the current sound. Save the MPC
-project to retain your work in the project as well. Back up `OsTirusData` for
-your reusable USER library.
+The destination field alone does not save the patch. Save your MPC project separately to keep the current sound in that project. Back up `OsTirusData` to preserve your reusable USER library.
 
-## MAIN controls
+## MAIN controls and recovery
 
-MAIN provides oscillator, sub oscillator and ring modulation levels; Filter 1
-cutoff and resonance; amplifier envelope ATTACK and RELEASE; three SOFT KNOBS;
-delay and reverb sends; chorus mix; and MASTER VOL.
+MAIN gives you oscillator, sub oscillator and ring modulation levels, Filter 1 cutoff and resonance, amplifier ATTACK and RELEASE, three Soft Knobs, delay and reverb sends, chorus mix and MASTER VOL. The FILTER page contains the complete envelopes.
 
-The SOFT KNOB labels follow their patch assignments. Set their destinations and
-names on COMMON. The complete envelopes remain available on FILTER.
+The L/R meters show the level after MASTER VOL. Yellow indicates a high level. Red lights briefly when a sample reaches or exceeds digital full scale. Lower MASTER VOL if the final output clips. Distortion within a patch can occur before the meters.
 
-The L/R meters show the output after MASTER VOL. Yellow indicates high levels;
-red indicates samples reaching or exceeding digital full scale. The red peak
-indication holds briefly. Lower MASTER VOL when the final output clips.
-These meters do not identify every possible distortion source inside a patch.
+Tap PANIC or REBOOT to highlight it in orange. Double-tap or press the data dial to activate the highlighted button. PANIC sends All Notes Off. REBOOT restarts the emulated Snow and recalls the current sound.
 
-## Monitoring and recovery
+Use Block Size in the MPC audio preferences to adjust processing headroom.
 
-Use the MPC audio Block Size to adjust processing headroom.
+## Process external audio
 
-On MAIN, tap PANIC or REBOOT to highlight it in orange. Double-tap it
-or press the data dial while it is highlighted to execute the action.
-PANIC sends All Notes Off. REBOOT recalls the current sound after a
-device restart.
+Place OsTirusMPC Audio Send 1.0.1 on the source track or pad. Keep the signal path upstream of the instrument to avoid feedback. Use one sender and receiver pair at a time.
 
-On FX 1, DIRECT SOUND monitors the stereo Audio Send signal in place of the
-synth output. Turn it off to hear the synth again.
+On FX 1, check the input meters and set Input Mode to Static to process incoming audio without MIDI notes. In Dynamic mode, play notes as you send audio. Select Off for normal synth playback.
 
-## Editing pages
+Enable DIRECT SOUND to hear the incoming stereo signal in place of the synth output. Switch it off to hear the processed sound again. When MPC restores the plugin state from a project or preset, DIRECT SOUND switches off. The saved Input Mode is restored independently.
 
-- OSC: oscillator modes, waveform and tuning controls, oscillator balance,
-  sub oscillator, noise and ring modulation. In Classic mode, SHAPE moves from
-  the selected wave at 0 through sawtooth at 64 to pulse at 127. HyperSaw VOICE
-  COUNT displays 1-9.
-- FILTER: filter routing, cutoff, resonance, envelope controls and related levels.
-- LFO: rates, waveforms, clock settings and modulation destinations/amounts.
-- MATRIX: modulation sources, destinations and amounts.
-- FX 1 and FX 2: effects and associated input controls.
-- COMMON: performance settings, SOFT KNOB assignments and the arpeggiator.
+## Edit a sound
 
-Controls can change meaning or availability with the selected oscillator/effect
-mode. This guide describes the MPC integration; consult the original Virus TI
-Snow documentation for detailed synthesis architecture.
+- **OSC** controls oscillator modes, waveforms, tuning, oscillator balance, sub oscillator, noise and ring modulation. In Classic mode, SHAPE moves from the selected wave at 0 through sawtooth at 64 to pulse at 127. HyperSaw VOICE COUNT displays 1–9.
+- **FILTER** controls routing, cutoff, resonance, envelopes and related levels.
+- **LFO** provides rates, waveforms, clock settings, modulation destinations and amounts.
+- **MATRIX** lets you route modulation sources to destinations and adjust amounts.
+- **FX 1 and FX 2** contain effects and input controls. To disable the built-in delay, choose Classic delay mode and Type Off. To disable reverb, select Mode Off. Turning down a send only changes the signal level sent to the effect.
+- **COMMON** contains performance settings and the arpeggiator.
 
-## Delay and reverb
+Some controls change with the selected oscillator or effect mode. See the [parameter reference](PARAMETER-REFERENCE.md) for the MPC control names and the original Virus TI Snow documentation for synthesis details.
 
-Turning a send down is not the same as selecting an effect's Off mode. To disable
-the built-in delay, select Classic delay mode and Type Off; for reverb, select
-Mode Off. External MPC effects may be used instead. The exact processing saving
-depends on the patch; no fixed CPU reduction is claimed.
+## Export a patch
 
-## Export
+Create `OsTirusExport` on USB or SD. Press EXPORT on MAIN to write the current edited patch as both `.syx` and `.mid`. You can export directly from the edit buffer without using STORE. The filenames contain the patch number and name. **Export overwrites existing files with the same names without confirmation.**
 
-Create `OsTirusExport` manually on USB or SD. Press EXPORT on MAIN to write the
-current edited patch as both `.syx` and `.mid`. No USER STORE is required first.
-The filenames contain the patch number and name. An existing identical filename
-is overwritten without confirmation. The button is orange while export is busy.
-If no destination is found, a message explains what to create; dismiss it with OK.
+EXPORT turns orange while writing. If the instrument cannot find a destination, dismiss the message with OK and check the folder name.
 
-## Import
+## Import a patch
 
-Create `OsTirusImport` manually on USB or SD and put compatible Single-patch
-`.syx` or `.mid` files in it. Double-tap IMPORT, or focus it and press the encoder,
-to search and open the file selection panel. Select the file to load it.
-The plugin searches on opening the panel, not continuously in the background.
-If the directory is absent, the panel reports that it was not found.
+Create `OsTirusImport` on USB or SD and place compatible Single-patch `.syx` or `.mid` files in it. Double-tap IMPORT, or select it and press the data dial. The instrument searches for files each time the panel opens. Tap a file to load it.
 
-Import replaces the current edit buffer. It does not automatically store a USER
-patch or change a factory bank. Use STORE if you want to retain it in a USER slot.
-Import supports a single compatible Virus TI/Snow Single dump, not a whole bank
-or a complete MPC project. Single dumps carry the sound parameters. MPC saves track settings in the project.
+**Save any edits before importing.** Import replaces the current edit buffer. Factory banks and saved USER patches stay unchanged. Use STORE to keep an imported sound in a USER slot.
 
-Patch exchange with the Mac VST was confirmed in both directions. Use the plugin's
-IMPORT function on MPC: the MPC sequencer's native MIDI-file importer does not
-retain the SysEx payload in the tested files.
+Each file must contain one compatible Virus TI/Snow Single dump. For exchanges with the Mac VST, use the plugin's IMPORT panel on MPC. The MPC sequencer's MIDI-file importer can discard the SysEx data that carries the sound. Save track settings in the MPC project.

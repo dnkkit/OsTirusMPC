@@ -1,15 +1,20 @@
-# Installation
+# Installing OsTirusMPC 1.3
 
-## Requirements
+Use a Gen 2 standalone MPC (ARM64) running MPC OS 3.10.1 or later. You need your own compatible Virus TI Snow firmware. The supplied `roms` folder is empty.
 
-- ARM64 MPC standalone with MPC OS 3.10.1 or later.
-- Preferences > Enhancements: enable Enhancements and External Plugin Support.
-- Your own compatible Virus TI Snow firmware.
+## Before updating
 
-## Copy the plugin
+1. Back up your projects, the current plugin folder including `roms/firmware.bin`, and the `OsTirusData` folder at the root of your drive.
+2. Keep the existing `OsTirusData` folder in place. It holds your USER patch library. The optional Audio Send companion stays at version 1.0.1.
+3. For a manual update, move the old instrument folder outside all `VST2 Plugins` directories before copying the new one. Replace the whole folder so the two binaries and all skin files belong to the same version.
 
-Create `VST2 Plugins` at the root of your chosen drive if it does not exist.
-Copy the plugin folder into it. The result must be:
+Version 1.3 keeps the instrument ID `0x5079536e` and existing parameter assignments. Install only one copy across all connected drives. To revert, restore the original folder and firmware, restart the MPC fully and open your backup project.
+
+## Manual installation
+
+1. Extract `OsTirusMPC-1.3.0-mpc-sdk.zip`. Create `VST2 Plugins` at the root of your drive if necessary.
+2. Copy the complete `Pryonix - VST - OsTirusMPC` folder into `VST2 Plugins`.
+3. Copy your compatible firmware into the plugin's `roms` folder and name the file `firmware.bin`. Keep both Q-Link maps.
 
 ```text
 VST2 Plugins/
@@ -24,38 +29,15 @@ VST2 Plugins/
       Q-Links - 8by1.json
       ...
     roms/
-      firmware.bin       <- add your own file
+      firmware.bin
 ```
 
-Keep both Q-Link files. The eight-knob layout uses `Q-Links - 8by1.json`.
-Restart MPC completely, then select OsTirusMPC as an external instrument.
-No installer script, developer mode or system-file modification is required.
+## Start the instrument
 
-## Updating from a working build
+In **Preferences > Enhancements**, enable **Enhancements** and **External Plugin Support**. Restart the MPC completely after installation or an update. Select OsTirusMPC as an external instrument and check that MAIN displays version 1.3.
 
-Back up projects and your user library. Keep only one installed copy of the
-plugin (UID `0x5079536e`). Replace its binaries and complete `Plugin Skins`
-directory, preserving your own `roms/firmware.bin` and `OsTirusData` directory.
-The public package contains an empty `roms` directory; do not erase your firmware
-when replacing the folder. Restart MPC completely after updating.
+If the instrument is missing, check the exact folder names and nesting above. If it loads silently, check your firmware and the input mode on FX 1. If the Q-Links have old assignments, check both maps and look for duplicate installations.
 
-Version 1.1 retains the instrument ID and all existing sound parameter assignments.
+## Patch transfer
 
-## Data and removable media
-
-`OsTirusData` is created automatically at the drive root, alongside `VST2 Plugins`.
-It contains the USER patch library. Back it up separately from the plugin.
-
-For patch transfer, manually create `OsTirusImport` and/or `OsTirusExport`
-on USB or SD. They may be inside another directory. The plugin does not create
-them. Existing USB/SD directories are preferred over existing internal-drive
-directories. Avoid multiple directories with the same name if you want an
-unambiguous destination.
-
-## If the plugin or controls are missing
-
-- Check the exact directory names and the folder nesting above.
-- Check that external plugins are enabled and restart MPC.
-- Check that your firmware is present and compatible.
-- If Q-Link assignments are old, replace both Q-Link files and restart MPC.
-- Remove duplicate installed copies of the same plugin.
+The instrument creates `OsTirusData` automatically. For file transfers, create `OsTirusImport` or `OsTirusExport` yourself on USB or SD. The instrument searches removable media first, then internal storage. Keep a single folder of each name to make the destination unambiguous. See the [user guide](USER-GUIDE.md).

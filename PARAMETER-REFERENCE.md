@@ -1,6 +1,6 @@
 # Parameter reference
 
-OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested working build. Names may depend on oscillator/effect mode.
+OsTirusMPC 1.3 retains the previous parameter IDs. Names may depend on oscillator or effect mode. On MAIN, the three destination fields assign the Soft Knobs. The legacy name parameters remain hidden.
 
 | ID | Page | Plugin parameter | Panel caption |
 |---:|---|---|---|
@@ -16,9 +16,9 @@ OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested wo
 | 47 | MAIN | Delay Send | DELAY SEND |
 | 48 | MAIN | Reverb Send | REVERB SEND |
 | 49 | MAIN | Chorus Mix | CHORUS MIX |
-| 50 | MAIN | Soft Knob 1 | SOFT KNOB 1 |
-| 51 | MAIN | Soft Knob 2 | SOFT KNOB 2 |
-| 52 | MAIN | Soft Knob 3 | SOFT KNOB 3 |
+| 50 | MAIN | Soft Knob 1 | Selected destination |
+| 51 | MAIN | Soft Knob 2 | Selected destination |
+| 52 | MAIN | Soft Knob 3 | Selected destination |
 | 200 | MAIN | Category | CATEGORY |
 | 3338 | MAIN | Master Volume | MASTER VOL |
 | 20 | PROGRAM | Cutoff 2 | — |
@@ -33,9 +33,9 @@ OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested wo
 | 31 | PROGRAM | Filter Decay | — |
 | 32 | PROGRAM | Filter Sustain | — |
 | 33 | PROGRAM | Filter Release | — |
-| 41 | COMMON / PROGRAM | Soft Knob 1 Function | — |
-| 42 | COMMON / PROGRAM | Soft Knob 2 Function | — |
-| 43 | COMMON / PROGRAM | Soft Knob 3 Function | — |
+| 41 | MAIN / PROGRAM | Soft Knob 1 Function | — |
+| 42 | MAIN / PROGRAM | Soft Knob 2 Function | — |
+| 43 | MAIN / PROGRAM | Soft Knob 3 Function | — |
 | 925 | OSC | Osc1 Mode | — |
 | 929 | OSC | Osc1 Wave Select | — |
 | 933 | OSC | Osc1 Pulsewidth | — |
@@ -340,12 +340,12 @@ OsTirusMPC 1.1. Existing parameter IDs are preserved from the hardware-tested wo
 | 3326 | COMMON | Bender Scale | — |
 | 3330 | COMMON | Category 1 | — |
 | 3334 | COMMON | Category 2 | — |
-| 3342 | COMMON | Destination 1 | — |
-| 3346 | COMMON | Destination 2 | — |
-| 3350 | COMMON | Destination 3 | — |
-| 3354 | COMMON | Name 1 | — |
-| 3358 | COMMON | Name 2 | — |
-| 3362 | COMMON | Name 3 | — |
+| 3342 | MAIN | Destination 1 | Selected destination |
+| 3346 | MAIN | Destination 2 | Selected destination |
+| 3350 | MAIN | Destination 3 | Selected destination |
+| 3354 | Legacy | Name 1 | Hidden |
+| 3358 | Legacy | Name 2 | Hidden |
+| 3362 | Legacy | Name 3 | Hidden |
 | 3186 | COMMON (ARP) | Arp Mode | MODE |
 | 3190 | COMMON (ARP) | Arp Pattern Selct | PATTERN |
 | 3194 | COMMON (ARP) | Arp Octave Range | OCTAVE RANGE |

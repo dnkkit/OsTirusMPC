@@ -12,5 +12,21 @@
     "device": "MPC XL (Gen2)",
     "date": "2026-11-15",
     "note": "User-confirmed operation and Q-Link assignments; OS version not recorded in this entry."
+  },
+  {
+    "id": "ostirusmpc",
+    "version": "1.3.0",
+    "device": "MPC Live III (Gen2)",
+    "date": "2026-12-17",
+    "note": "Standalone operation confirmed on MPC OS 3.11.",
+    "firmware": "3.11"
+  },
+  {
+    "id": "ostirusmpc",
+    "version": "1.3.0",
+    "device": "MPC XL (Gen2)",
+    "date": "2026-12-17",
+    "note": "Standalone operation confirmed on MPC OS 3.11.",
+    "firmware": "3.11"
   }
 ]

@@ -1,8 +1,9 @@
-OsTirusMPC 1.0 by Pryonix.
+OsTirusMPC 1.3 by Pryonix.
 GPL-3.0-only. Based on OsTIrus/Gearmulator by The Usual Suspects and DSP56300.
 https://theusualsuspects.io/
-See COPYING, LICENSES and LICENSE-packaging for applicable licence terms.
-Complete corresponding source: OsTirusMPC-1.0-Source.zip.
+See LICENSE, LICENSE-packaging and the LICENSES directory in the source archive.
+Complete corresponding source for OsTirusMPC 1.3 is available at
+https://github.com/dnkkit/OsTirusMPC/releases/download/ostirusmpc-v1.3.0/OsTirusMPC-1.3-Source.zip
 Firmware and patch libraries are not included. Supply your own compatible firmware.
-The roms directory is intentionally empty. See INSTALL.md and USER-GUIDE.md.
-This is an independent community project, not an official Access Music or Akai product.
+The roms directory in the plugin package is intentionally empty. See INSTALL.md and USER-GUIDE.md.
+This independent community project has no official affiliation with Access Music or Akai.
