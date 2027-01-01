@@ -1,0 +1,47 @@
+name: Publish OsTirusMPC 1.4
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-ostirusmpc-1.4.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'dnkkit/OsTirusMPC' && github.event.before == '71e0d07939847696703ad67fedcf1db8d9f0af45'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the four release archives and publish version 1.4
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: dnkkit/OsTirusMPC
+        run: |
+          set -euo pipefail
+          tag=ostirusmpc-v1.4.0
+          target=71e0d07939847696703ad67fedcf1db8d9f0af45
+          test "$(gh api repos/dnkkit/OsTirusMPC/releases/latest --jq .tag_name)" = ostirusmpc-v1.3.0
+          test "$(gh api "repos/dnkkit/OsTirusMPC/git/matching-refs/tags/$tag" --jq length)" = 0
+          fetch_blob() {
+            gh api "repos/dnkkit/OsTirusMPC/git/blobs/$1" --jq '.content' | base64 --decode > "$2"
+          }
+          fetch_blob 0f2cc3bc944843b12c109d2d548ef2bc4ab50fd4 OsTirusMPC-1.4-MPC-ARM64.zip
+          fetch_blob 7c40766482924be6e6f7a267c83fcfb4616606fe OsTirusMPC-1.4-Source.zip
+          fetch_blob b20bfd51c7f6db4fd0fd59d46717335114c8b0f6 OsTirusMPC-1.4.0-mpc-aarch64.zip
+          fetch_blob 7c67292fc25fc5e7c31087de2819a1214a72ea7b OsTirusMPC-1.4.0-mpc-sdk.zip
+          fetch_blob ea7b75848477d88de6da0310ec50d85b4404de4c SHA256SUMS
+          fetch_blob e070cfcad2f101912c15675da1279da3db6e7c78 notes.md
+          echo '776341dd8a154a0a25f470826fc9e9240bea7518aac92d3274a6c19b5c9162c1  SHA256SUMS' | sha256sum -c -
+          echo 'fd2f3fdf195f3c8b120fac6f07b7717eb4f2adb7d962c1a90d182abd2c9db841  notes.md' | sha256sum -c -
+          sha256sum --strict -c SHA256SUMS
+          gh release create "$tag" --target "$target" --latest --title 'OsTirusMPC 1.4' --notes-file notes.md \
+            OsTirusMPC-1.4-MPC-ARM64.zip \
+            OsTirusMPC-1.4-Source.zip \
+            OsTirusMPC-1.4.0-mpc-aarch64.zip \
+            OsTirusMPC-1.4.0-mpc-sdk.zip \
+            SHA256SUMS
+          mkdir check
+          gh release download "$tag" --dir check
+          cmp SHA256SUMS check/SHA256SUMS
+          (cd check && sha256sum --strict -c SHA256SUMS)
+          test "$(gh api repos/dnkkit/OsTirusMPC/releases/latest --jq .tag_name)" = "$tag"
