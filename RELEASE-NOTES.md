@@ -1,17 +1,28 @@
-# OsTirusMPC 1.3
+# OsTirusMPC 1.4
 
-For Gen 2 standalone MPCs (ARM64) running MPC OS 3.10.1 or later. Supply your own compatible Virus TI Snow firmware.
+**Over 90% fewer files.** The instrument folder now contains 494 files, down from 5,652 in 1.3. That saves 5,158 files (91.3%) before you add your firmware. Native MPC text replaces thousands of images in selection lists. All 14 knobs on MAIN now share the standard size and retain their original touch areas.
 
-## Changes since 1.1
+## Play with one hand on the Q-Links and one on the data dial
 
-- Assign all three Soft Knobs on MAIN. Each field shows the knob's actual destination. Both pages of the selection panel show PAGE 1, PAGE 2 and BACK. BACK cancels a pending change. The old name and destination panel has been removed from COMMON. The legacy name parameters keep their IDs for compatibility.
-- Fixed a recall failure that could leave the instrument unresponsive when a Single patch used Static input. Loading a project or preset restores the saved Input Mode and switches DIRECT SOUND off so you hear the processed output.
-- Fixed a shutdown crash that could occur after closing the instrument. Closing an instance releases its resources. The shared engine code stays loaded until MPC exits.
-- Individual edits can refresh the current Single directly. Project saves still include the complete instrument state. The browser now reads one USER name per request and skips unnecessary patch reads when the category is ALL.
-- Removed unused and duplicate skin images. Both Q-Link layouts remain unchanged.
+In Screen Mode, tap the control you want on the data dial. Orange Q1–Q4 labels show the related controls assigned to the same four physical knobs. The assignments follow your selection across MAIN, OSC, FILTER, LFO, MATRIX, FX 1, FX 2 and COMMON.
 
-## Updating
+- On MPC Live III, Q1 is the bottom knob and Q4 is the top knob.
+- On MPC XL, the four leftmost knobs run from Q4 to Q1, left to right.
 
-Keep your firmware and USER library. Replace the complete instrument folder and fully restart your MPC. Follow [INSTALL.md](INSTALL.md) for backup and installation steps. Audio Send 1.0.1 needs no update.
+On OSC, try choosing a different OSCILLATOR 1 mode with the dial. Q1 adjusts SHAPE in Classic, VOICE COUNT in HyperSaw and WAVE IND. in Wavetable. Q3 keeps the oscillator balance under your hand as you compare sounds.
 
-The instrument retains its UID, all 4,104 parameter slots, 44.1 kHz sample rate, original Snow DSP clock and reported latency of 256 frames. MPC supplies the processing block size.
+## Follow a sound design suggestion
+
+On OSC, FILTER and LFO, a dark underline below a knob or slider label suggests a control to try on the data dial. A blue strip at the bottom of a field suggests a choice such as UNISON MODE. Tap the suggestion if you want to follow it. The hint itself leaves your sound, selection and assignments unchanged.
+
+## Look up a parameter while you play
+
+Tap **?** on OSC, FILTER or LFO to read two short sentences about the orange selection. The explanation follows the current synth mode. Tap **OK** to continue editing with the same controls.
+
+Open **PARAMS** after COMMON to browse 292 entries. Tap **MATRIX SOURCE**, **SOFT KNOB** or **MATRIX DESTINATION** and turn the dial to read about the highlighted entry. Each list remembers your place as you switch between them. Browsing leaves the patch and routing intact.
+
+## Compatibility and update
+
+For Gen 2 standalone MPCs (ARM64) running MPC OS 3.10.1 or later. The instrument keeps its ID, existing sound parameter IDs, Program Mode assignments and USER library format. The Snow audio engine, 44.1 kHz sample rate and reported latency of 256 frames are unchanged. The optional Audio Send companion stays at 1.0.1.
+
+Back up your projects, firmware and USER library. Move the old plugin folder outside `VST2 Plugins`, install a clean copy, restore your compatible Virus TI Snow firmware and fully restart the MPC. See [installation instructions](INSTALL.md) and [Q-Link assignments](Q-LINKS.md).

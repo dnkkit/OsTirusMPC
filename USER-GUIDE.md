@@ -1,10 +1,67 @@
-# OsTirusMPC 1.3 user guide
+# OsTirusMPC 1.4 user guide
 
 ## Select a sound
 
 On MAIN, use BANK, CATEGORY and PATCH NAME to open the selection panels. Tap an entry to apply it or BACK to exit without a change. CATEGORY filters the plugin's patch list. The MPC's upper preset menu always lists the 128 programs of the current bank and refreshes when the bank changes.
 
-USER A, USER B, USER C and USER D provide 128 slots each, numbered 001–128. See [Q-Link assignments](Q-LINKS.md) for direct hardware controls.
+USER A, USER B, USER C and USER D provide 128 slots each, numbered 001–128.
+
+## Play with the data dial and Q-Links
+
+Select Screen Mode on the MPC. Tap a control to put it on the data dial. The control turns orange. The Q1–Q4 labels show which settings you can reach with the Q-Links. In some groups you can use both the data dial and a Q-Link for the same knob. Use the data dial or the touchscreen to choose from a list.
+
+### Blend two oscillators
+
+On OSC, choose Wavetable for OSCILLATOR 1 and HyperSaw for OSCILLATOR 2. Tap **OSC 1 / 2 BALANCE** in MIXER. Blend the oscillators with the data dial. On MPC XL, leave your left hand on the four leftmost knobs.
+
+| XL knob from the left | Screen label | What to try |
+|---|---|---|
+| First | Q4 | Change OSCILLATOR 2 DETUNE to hear the tuning shift against the wavetable. |
+| Second | Q3 | Bring up RING MODULATOR for a more metallic sound. |
+| Third | Q2 | Turn up VOICE COUNT to add more saw waves to OSCILLATOR 2. |
+| Fourth | Q1 | Sweep WAVE IND. to move through OSCILLATOR 1's wavetable. |
+
+On MPC Live III, use the same labels from top to bottom. Try moving the balance towards each oscillator as you change its tone.
+
+### Shape all five envelope stages
+
+On FILTER, tap **RELEASE** in AMPLIFIER ENVELOPE. Play a note. Q4 sets ATTACK, Q3 sets DECAY, Q2 sets SUSTAIN and Q1 sets SLOPE. Release the note and turn the data dial to set the length of the tail. Tap ATTACK to put it on the dial. RELEASE moves to Q4 and the three middle controls stay in place.
+
+Some groups reach across pages. On OSC, tap **INTENSITY** in PUNCH. Use the dial for the punch at the start of the note. The four Q-Links still shape the amplifier envelope. Check the names on your MPC when a control is off screen. See [Q-Link assignments](Q-LINKS.md) for each group and the fixed Program Mode layout.
+
+## Get a suggestion while editing
+
+OSC, FILTER and LFO can suggest a useful next control. A dark underline marks a knob or slider label. A blue strip marks the bottom of a field. The orange selection stays on the data dial until you choose another control.
+
+- On OSC, tap DETUNE in UNISON. Look for the blue strip on UNISON MODE. Tap that field to compare voice counts with the data dial.
+- With sync off, select Wave PWM for OSCILLATOR 1. Look for an underline under PWM. You can try the suggested knob or keep selecting modes while you adjust PWM with Q2.
+
+## Read about the selected parameter
+
+Tap a knob, slider or field on OSC, FILTER or LFO. Close any open list, then tap **?**. The explanation describes the orange selection in its current mode, even when the hint points elsewhere. Tap **OK** to return with the same selection and Q-Links.
+
+| Page | Where to find **?** |
+|---|---|
+| OSC | Beside VEL > FM in OSCILLATOR COMMON |
+| FILTER | Beside RELEASE in AMPLIFIER ENVELOPE |
+| LFO | Below OSC 1 in LFO MODULATION 1 |
+
+Try DETUNE in OSCILLATOR 2 with Classic selected. Compare the explanations with SYNC 2 > 1 off and on, then turn the dial to hear the difference.
+
+## Look up a source or destination
+
+Open **PARAMS** after COMMON. **SOFT KNOB** opens first. Tap a heading to jump straight to its list. Each list has its own page counter and remembers the highlighted entry when you switch.
+
+| Left | Centre | Right |
+|---|---|---|
+| MATRIX SOURCE | SOFT KNOB | MATRIX DESTINATION |
+| 40 sources on 3 pages | 128 functions on 8 pages | 124 destinations on 8 pages |
+
+Turn the data dial to move the orange highlight. Read down the left column, then down the right. The explanation below follows each turn. To reach the last entry in the current list, turn back one step from **Off**. Turn forward again to return to **Off**.
+
+Browsing leaves your patch and assignments intact. The Q-Links are idle here. Loading a project returns all three lists to **Off** and opens **SOFT KNOB** on PARAMS.
+
+To change an assignment, use the Soft Knob fields on MAIN or the source and destination fields on MATRIX.
 
 ## Assign a Soft Knob
 
